@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monitoreo CNP / PAI / DIPO · SHIFT</title>
+<style>
+  :root {
+    /* Branding SHIFT LATAM · Porter Novelli */
+    --brand:#0E7C5A; --brand-dark:#0A5F45; --brand-soft:#D1FAE5; --ink:#1a1a1a;
+    --bg:#eef2f1; --panel:#ffffff; --panel-2:#f3f7f5; --border:#dce5e1;
+    --text:#0f1e1a; --muted:#5b7066;
+    --pos:#0E7C5A; --neu:#8a9a93; --neg:#c0392b;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--brand-dark); text-decoration:none; font-weight:500; } a:hover { text-decoration:underline; }
+
+  .topbar { background:#fff; border-bottom:3px solid var(--brand); }
+  .topbar-inner { max-width:1100px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .logo-shift { height:40px; width:auto; display:block; }
+  .logo-fallback { display:none; align-items:baseline; gap:10px; }
+  .logo-fallback .mark { font-size:26px; font-weight:800; letter-spacing:1px; color:var(--ink); }
+  .logo-fallback .agency { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+  .topbar .ctx { font-size:12.5px; color:var(--muted); text-align:right; }
+
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 64px; }
+  .header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; }
+  .title { font-size:24px; font-weight:800; letter-spacing:-0.3px; margin:0; color:var(--brand-dark); }
+  .subtitle { color:var(--muted); font-size:14px; margin:4px 0 0; max-width:760px; line-height:1.5; }
+  .updated { color:var(--muted); font-size:13px; text-align:right; } .updated b { color:var(--text); }
+
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 18px; box-shadow:0 1px 2px rgba(14,124,90,.04); }
+  .kpi .num { font-size:30px; font-weight:800; line-height:1.1; color:var(--brand); }
+  .kpi .lbl { color:var(--muted); font-size:12.5px; margin-top:6px; }
+
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .section { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:20px; box-shadow:0 1px 2px rgba(14,124,90,.04); }
+  .section h2 { font-size:16px; margin:0 0 14px; font-weight:700; color:var(--brand-dark); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+  /* Tonalidad / barras horizontales */
+  .sent-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .sent-lbl { width:90px; font-size:13px; font-weight:600; }
+  .sent-track { flex:1; background:var(--panel-2); border-radius:999px; height:14px; overflow:hidden; border:1px solid var(--border); }
+  .sent-fill { height:100%; border-radius:999px; }
+  .sent-n { width:34px; text-align:right; font-size:13px; font-weight:700; }
+
+  /* Tipo de medio chips */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:8px 12px; font-size:13px; }
+  .chip b { color:var(--brand-dark); font-size:15px; }
+
+  /* timeline */
+  .timeline { display:flex; align-items:flex-end; gap:10px; height:140px; padding-top:8px; overflow-x:auto; }
+  .bar-wrap { flex:1 0 56px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .bar { width:100%; max-width:42px; background:linear-gradient(180deg,var(--brand),var(--brand-dark)); border-radius:6px 6px 0 0; min-height:4px; }
+  .bar-day { font-size:11px; color:var(--text); white-space:nowrap; text-align:center; font-weight:600; }
+  .bar-num { font-size:12px; font-weight:700; color:var(--brand-dark); }
+
+  /* fuentes */
+  .src-list { display:flex; flex-direction:column; gap:8px; }
+  .src-item { display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:9px 12px; }
+  .src-item .nm { font-size:13.5px; font-weight:600; } .src-item .rc { font-size:11px; color:var(--muted); }
+  .src-item .ct { font-size:13px; font-weight:700; color:var(--brand-dark); }
+
+  /* temas */
+  .themes { display:flex; flex-wrap:wrap; gap:8px; }
+  .theme { font-size:12.5px; padding:4px 10px; border-radius:999px; background:var(--brand-soft); border:1px solid rgba(14,124,90,.3); color:var(--brand-dark); }
+  .theme b { font-weight:800; }
+
+  /* tabla */
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  td.src { white-space:nowrap; font-weight:600; color:var(--brand-dark); }
+  td.dt { white-space:nowrap; color:var(--muted); font-size:12.5px; }
+  .tag { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .tag.news { background:#e7f0ee; color:var(--brand-dark); border:1px solid var(--border); }
+  .tag.social { background:#eaf2fb; color:#2f5b8a; border:1px solid #cfe0f2; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .meta-line { font-size:11.5px; color:var(--muted); margin-top:3px; }
+  .fp { font-size:10.5px; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid #fde68a; border-radius:999px; padding:2px 8px; }
+
+  .empty { color:var(--muted); font-size:14px; padding:14px 0; }
+  .foot { color:var(--muted); font-size:12.5px; margin-top:24px; line-height:1.6; }
+  @media (max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} .grid-2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <img class="logo-shift" src="logo-shift.png" alt="SHIFT LATAM · Porter Novelli"
+         onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';" />
+    <div class="logo-fallback" id="logoFallback">
+      <span class="mark">SHIFT</span><span class="agency">LATAM · Porter Novelli</span>
+    </div>
+    <div class="ctx">Monitoreo digital · Costa Rica</div>
+  </div>
+</div>
+
+<div class="wrap" id="app">
+  <div class="header">
+    <div>
+      <h1 class="title">Monitoreo · CNP / PAI / DIPO</h1>
+      <p class="subtitle">Escucha digital del caso de <b>acusaciones de privatización del PAI</b> (Programa de Abastecimiento Institucional) tras la inclusión de la empresa <b>DIPO</b> como operador logístico del CNP. Cobertura en medios y redes sociales en Costa Rica.</p>
+    </div>
+    <div class="updated">Actualizado: <b id="updated">…</b></div>
+  </div>
+  <div id="content"><p class="empty">Cargando datos…</p></div>
+</div>
+
+<script>
+function fmtDate(iso){ if(!iso) return "—"; try { return new Date(iso).toLocaleDateString("es-CR",{day:"2-digit",month:"short",year:"numeric"}); } catch { return String(iso).slice(0,10); } }
+function fmtDateTime(iso){ if(!iso) return "—"; try { return new Date(iso).toLocaleString("es-CR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}); } catch { return iso; } }
+function esc(s){ return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function compact(n){ n=Number(n)||0; if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if(n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K"; return String(n); }
+const SENT_COLOR = { positivo:"var(--pos)", neutral:"var(--neu)", negativo:"var(--neg)", "sin clasificar":"#cbd5d0" };
+
+function render(d){
+  document.getElementById("updated").textContent = fmtDate(d.meta && d.meta.lastRunAt);
+  let html = "";
+
+  // KPIs
+  html += '<div class="kpis">' +
+    kpi(d.kpis.totalMentions, "Menciones totales") +
+    kpi(compact(d.kpis.totalReach), "Alcance acumulado") +
+    kpi("$"+Number(d.kpis.totalVPE).toLocaleString("es-CR"), "Valor publicitario (VPE)") +
+    kpi(d.kpis.uniqueSources, "Fuentes únicas") +
+  '</div>';
+
+  html += '<div class="grid-2">';
+
+  // Tonalidad
+  const totalSent = Object.values(d.sentiment).reduce((a,b)=>a+b,0) || 1;
+  html += '<div class="section"><h2>Tonalidad de las menciones</h2>';
+  for(const key of ["positivo","neutral","negativo","sin clasificar"]){
+    const n = d.sentiment[key]||0; if(!n && key==="sin clasificar") continue;
+    const pct = (n/totalSent*100).toFixed(0);
+    html += '<div class="sent-row"><div class="sent-lbl">'+cap(key)+'</div>'+
+      '<div class="sent-track"><div class="sent-fill" style="width:'+pct+'%;background:'+SENT_COLOR[key]+'"></div></div>'+
+      '<div class="sent-n">'+n+'</div></div>';
+  }
+  html += '</div>';
+
+  // Tipo de medio
+  html += '<div class="section"><h2>Por tipo de medio</h2><div class="chips">';
+  const mediaLabels = { news:"📰 Noticias", social:"💬 Redes sociales", blog:"✍️ Blogs", otro:"• Otros" };
+  for(const [k,v] of Object.entries(d.byMedia)){
+    html += '<div class="chip"><b>'+v+'</b> '+(mediaLabels[k]||esc(k))+'</div>';
+  }
+  html += '</div>';
+  html += '<h2 style="margin-top:18px">Temas / palabras clave</h2><div class="themes">';
+  for(const t of (d.themes||[]).slice(0,14)){
+    html += '<span class="theme">'+esc(t.k)+(t.n>1?' <b>'+t.n+'</b>':'')+'</span>';
+  }
+  html += '</div></div>';
+
+  html += '</div>'; // grid-2
+
+  // Timeline
+  if(d.timeline && d.timeline.length){
+    const maxBar = Math.max(...d.timeline.map(t=>t.count));
+    html += '<div class="section"><h2>Volumen de menciones por día</h2><div class="timeline">';
+    for(const t of d.timeline){
+      const h = maxBar>0 ? Math.max(6,(t.count/maxBar)*100) : 6;
+      const [y,mo,da] = t.day.split("-");
+      html += '<div class="bar-wrap"><div class="bar-num">'+t.count+'</div><div class="bar" style="height:'+h+'px"></div>'+
+        '<div class="bar-day">'+da+'/'+mo+'</div></div>';
+    }
+    html += '</div></div>';
+  }
+
+  // Top fuentes
+  if(d.topSources && d.topSources.length){
+    html += '<div class="section"><h2>Fuentes con más menciones</h2><div class="src-list">';
+    for(const s of d.topSources){
+      html += '<div class="src-item"><div><div class="nm">'+esc(s.name)+'</div><div class="rc">Alcance: '+compact(s.reach)+'</div></div>'+
+        '<div class="ct">'+s.count+'</div></div>';
+    }
+    html += '</div></div>';
+  }
+
+  // Tabla de menciones
+  html += '<div class="section"><h2>Detalle de menciones <span class="theme">'+d.mentions.length+'</span></h2>';
+  html += d.mentions.length ? mentionsTable(d.mentions) : '<div class="empty">Aún no hay menciones cargadas.</div>';
+  html += '</div>';
+
+  html += '<div class="foot">SHIFT LATAM · Porter Novelli — Monitoreo digital · Costa Rica.<br>'+
+    'Datos del export de monitoreo procesados a partir de '+(d.meta.sourceFiles||[]).length+' archivo(s). '+
+    'Las menciones marcadas <span class="fp">posible falso positivo</span> coinciden por palabra clave pero su contenido podría no referirse al caso PAI/DIPO.</div>';
+
+  document.getElementById("content").innerHTML = html;
+}
+
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function kpi(num,lbl){ return '<div class="kpi"><div class="num">'+num+'</div><div class="lbl">'+lbl+'</div></div>'; }
+
+function mentionsTable(rows){
+  let h = '<table><thead><tr><th>Fuente</th><th>Mención</th><th>Tonalidad</th><th>Alcance</th><th>Fecha</th></tr></thead><tbody>';
+  for(const m of rows){
+    const tipo = m.mediaType==="social" ? '<span class="tag social">Red social</span>' : '<span class="tag news">Noticia</span>';
+    const titulo = m.title || (m.intro ? m.intro.slice(0,90)+"…" : "(sin título · ver enlace)");
+    const fp = m.relevant ? "" : ' <span class="fp">posible falso positivo</span>';
+    h += '<tr>'+
+      '<td class="src">'+esc(m.sourceName)+'<div class="meta-line">'+tipo+(m.author?' · '+esc(m.author):'')+'</div></td>'+
+      '<td><a href="'+esc(m.url)+'" target="_blank" rel="noreferrer">'+esc(titulo)+' ↗</a>'+fp+
+        (m.keywords&&m.keywords.length?'<div class="meta-line">'+esc(m.keywords.slice(0,6).join(" · "))+'</div>':'')+'</td>'+
+      '<td><span class="dot" style="background:'+SENT_COLOR[m.sentiment]+'"></span>'+cap(m.sentiment)+'</td>'+
+      '<td>'+compact(m.reach)+'</td>'+
+      '<td class="dt">'+fmtDateTime(m.date)+'</td></tr>';
+  }
+  return h + '</tbody></table>';
+}
+
+fetch("./data.json?_="+Date.now())
+  .then(r=>{ if(!r.ok) throw new Error("data.json no disponible aún"); return r.json(); })
+  .then(render)
+  .catch(e=>{ document.getElementById("content").innerHTML = '<div class="empty">No hay datos todavía.<br><small>'+esc(e.message)+'</small></div>'; });
+</script>
+</body>
+</html>

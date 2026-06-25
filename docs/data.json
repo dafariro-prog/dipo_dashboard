@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "lastRunAt": "2026-06-25T17:34:30.997Z",
+    "sourceFiles": [
+      "DIPO_2026-06-25.xlsx"
+    ],
+    "rawRows": 4
+  },
+  "kpis": {
+    "totalMentions": 4,
+    "totalReach": 2191856,
+    "totalVPE": 20275,
+    "uniqueSources": 4,
+    "relevant": 3
+  },
+  "sentiment": {
+    "positivo": 0,
+    "neutral": 4,
+    "negativo": 0,
+    "sin clasificar": 0
+  },
+  "byMedia": {
+    "news": 2,
+    "social": 2
+  },
+  "topSources": [
+    {
+      "name": "La Nación",
+      "count": 1,
+      "reach": 1711555
+    },
+    {
+      "name": "Semanario Universidad",
+      "count": 1,
+      "reach": 216796
+    },
+    {
+      "name": "Facebook",
+      "count": 1,
+      "reach": 177567
+    },
+    {
+      "name": "Twitter",
+      "count": 1,
+      "reach": 85938
+    }
+  ],
+  "timeline": [
+    {
+      "day": "2026-06-24",
+      "count": 3
+    },
+    {
+      "day": "2026-06-25",
+      "count": 1
+    }
+  ],
+  "themes": [
+    {
+      "k": "CNP",
+      "n": 4
+    },
+    {
+      "k": "denuncia",
+      "n": 2
+    },
+    {
+      "k": "Consejo Nacional de Producción",
+      "n": 2
+    },
+    {
+      "k": "PAI",
+      "n": 2
+    },
+    {
+      "k": "operador logístico",
+      "n": 2
+    },
+    {
+      "k": "contratación",
+      "n": 2
+    },
+    {
+      "k": "DIPO",
+      "n": 2
+    },
+    {
+      "k": "privatización",
+      "n": 1
+    },
+    {
+      "k": "Sinconapro",
+      "n": 1
+    },
+    {
+      "k": "Programa de Abastecimiento Institucional",
+      "n": 1
+    },
+    {
+      "k": "operadores logísticos",
+      "n": 1
+    },
+    {
+      "k": "licitación",
+      "n": 1
+    },
+    {
+      "k": "adjudicación",
+      "n": 1
+    },
+    {
+      "k": "Centro de Distribución",
+      "n": 1
+    },
+    {
+      "k": "CEDI",
+      "n": 1
+    },
+    {
+      "k": "Sindicato de Empleados del Consejo Nacional de Producción",
+      "n": 1
+    },
+    {
+      "k": "Contraloría General de la República",
+      "n": 1
+    },
+    {
+      "k": "CGR",
+      "n": 1
+    },
+    {
+      "k": "DIPO S. A.",
+      "n": 1
+    },
+    {
+      "k": "tercerización",
+      "n": 1
+    }
+  ],
+  "mentions": [
+    {
+      "id": "ofeasZ-b_TQ23QG-ygUr4Qq1oK4",
+      "date": "2026-06-25T08:34:00.000Z",
+      "day": "2026-06-25",
+      "url": "https://www.nacion.com/el-pais/hace-50-anos-primer-incidente-para-nuevo/N7PUZBC7PRC6RL74R3AGASN7VE/story/",
+      "sourceName": "La Nación",
+      "domain": "nacion.com",
+      "mediaType": "news",
+      "sourceType": "online news",
+      "contentType": "News Article",
+      "author": null,
+      "title": "Hace 50 años: Primer incidente para nuevo subdirector de la Dirección de Investigaciones Criminales",
+      "intro": "Rafael Ángel Gutiérrez Gómez aseguró que cambiará la mala imagen de la DIC",
+      "keywords": [
+        "denuncia",
+        "Consejo Nacional de Producción",
+        "CNP"
+      ],
+      "country": "Costa Rica",
+      "language": "Spanish",
+      "sentiment": "neutral",
+      "reach": 1711555,
+      "vpe": 15831.88,
+      "engagement": 0,
+      "views": 2165,
+      "relevant": false
+    },
+    {
+      "id": "1782330758000_Ie7MvmAiwK8kpiLcU-Jf23W-7fgA",
+      "date": "2026-06-24T14:52:00.000Z",
+      "day": "2026-06-24",
+      "url": "https://x.com/SemanarioU/status/2069871340006355383",
+      "sourceName": "Twitter",
+      "domain": "x.com",
+      "mediaType": "social",
+      "sourceType": "social network",
+      "contentType": "Social Post",
+      "author": "Semanario Universidad",
+      "title": "",
+      "intro": "País. Sindicato acusa al CNP de abrir la puerta a la privatización del PAI tras beneficiar a gigante distribuidor https://t.co/pSkZQXEqA3",
+      "keywords": [
+        "CNP",
+        "privatización",
+        "PAI"
+      ],
+      "country": "Costa Rica",
+      "language": "Spanish",
+      "sentiment": "neutral",
+      "reach": 85938,
+      "vpe": 794.93,
+      "engagement": 0,
+      "views": 0,
+      "relevant": true
+    },
+    {
+      "id": "fb-119189668150973_1475962154569852",
+      "date": "2026-06-24T14:51:00.000Z",
+      "day": "2026-06-24",
+      "url": "https://www.facebook.com/119189668150973_1475962154569852",
+      "sourceName": "Facebook",
+      "domain": "facebook.com",
+      "mediaType": "social",
+      "sourceType": "social network",
+      "contentType": "Social Post",
+      "author": "Semanario Universidad",
+      "title": "",
+      "intro": "País | Organización sindical cuestiona ante Contraloría figura de operador logístico y contratación de empresa DIPO en el CNP.",
+      "keywords": [
+        "operador logístico",
+        "contratación",
+        "DIPO",
+        "CNP"
+      ],
+      "country": "Costa Rica",
+      "language": "Spanish",
+      "sentiment": "neutral",
+      "reach": 177567,
+      "vpe": 1642.49,
+      "engagement": 0,
+      "views": 12429,
+      "relevant": true
+    },
+    {
+      "id": "3dfMJNwy0RQMwkuL5Yl0dcBPq3k",
+      "date": "2026-06-24T05:47:00.000Z",
+      "day": "2026-06-24",
+      "url": "https://semanariouniversidad.com/pais/sindicato-acusa-al-cnp-de-abrir-la-puerta-a-la-privatizacion-del-pai-tras-beneficiar-a-gigante-distribuidor/",
+      "sourceName": "Semanario Universidad",
+      "domain": "semanariouniversidad.com",
+      "mediaType": "news",
+      "sourceType": "online news",
+      "contentType": "News Article",
+      "author": "Fabiola Pomareda García",
+      "title": "Sindicato acusa al CNP de abrir la puerta a la privatización del PAI tras beneficiar a gigante distribuidor",
+      "intro": "Organización sindical cuestiona ante Contraloría figura de operador logístico y contratación de empresa DIPO en el CNP.",
+      "keywords": [
+        "CNP",
+        "DIPO",
+        "PAI",
+        "contratación",
+        "operador logístico",
+        "Sinconapro",
+        "Programa de Abastecimiento Institucional",
+        "operadores logísticos",
+        "licitación",
+        "adjudicación",
+        "Centro de Distribución",
+        "CEDI",
+        "Sindicato de Empleados del Consejo Nacional de Producción",
+        "Consejo Nacional de Producción",
+        "Contraloría General de la República",
+        "CGR",
+        "DIPO S. A.",
+        "denuncia",
+        "tercerización",
+        "Correos de Costa Rica"
+      ],
+      "country": "Costa Rica",
+      "language": "Spanish",
+      "sentiment": "neutral",
+      "reach": 216796,
+      "vpe": 2005.36,
+      "engagement": 1,
+      "views": 1556,
+      "relevant": true
+    }
+  ]
+}
